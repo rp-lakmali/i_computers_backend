@@ -1,6 +1,18 @@
 import express from 'express'
+import mongoose from 'mongoose'
+import dotenv from "dotenv"
+
+dotenv.config()
 
 const app = express()
+
+ const mongoDBURI = process.env.MONGO_URI
+
+ mongoose.connect(mongoDBURI).then(
+    ()=>{
+        console.log("Connected to MongoDB successfully")
+    }
+ )
 
 app.use(express.json())
 
