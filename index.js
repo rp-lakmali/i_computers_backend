@@ -19,8 +19,12 @@ app.use(express.json())
 
 app.get(
     "/",
-    ()=>{
-       console.log("Get request received")
+    (req, res)=>{
+       Product.find().then(
+        (products)=>{
+            res.json(products)
+        }
+      )
     }
 )
 
