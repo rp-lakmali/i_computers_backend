@@ -1,6 +1,7 @@
 import express from 'express'
 import mongoose from 'mongoose'
 import dotenv from "dotenv"
+import Product from './models/product.js'
 
 dotenv.config()
 
@@ -26,13 +27,13 @@ app.get(
 app.post( 
     "/",
     (req, res)=>{
-      console.log("Post request received")
-      let message = "Hi " +req.body.designation+" "+req.body.name
-      console.log(req.body)
+      const newProduct = new Product(req.body)
 
-      res.json(
-        {
-            msg : message
+      newProduct.save().then(
+        ()=>{
+            res.json({
+                message : "Product added successfully"
+            })
         }
       )
     }
