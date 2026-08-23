@@ -1,7 +1,7 @@
 import express from 'express'
 import mongoose from 'mongoose'
 import dotenv from "dotenv"
-import Product from './models/product.js'
+import productRouter from './routers/productRouter.js'
 
 dotenv.config()
 
@@ -17,31 +17,7 @@ const app = express()
 
 app.use(express.json())
 
-app.get(
-    "/",
-    (req, res)=>{
-       Product.find().then(
-        (products)=>{
-            res.json(products)
-        }
-      )
-    }
-)
-
-app.post( 
-    "/",
-    (req, res)=>{
-      const newProduct = new Product(req.body)
-
-      newProduct.save().then(
-        ()=>{
-            res.json({
-                message : "Product added successfully"
-            })
-        }
-      )
-    }
-)
+app.use("/products",productRouter)
 
 app.listen(
     3000 ,
